@@ -15,6 +15,7 @@ bottom
 brightnessctl
 btrfs-progs
 bun
+cargo-flamegraph
 chezmoi
 clang
 cliphist
@@ -76,6 +77,7 @@ noto-fonts-emoji
 nwg-look
 obsidian
 pavucontrol
+perf
 pipewire
 pipewire-alsa
 pipewire-jack

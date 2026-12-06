@@ -1,6 +1,6 @@
 # 🚀 Automatically Generated Neovim Keymaps
 
-Generated on: 2026-11-25 19:55:07
+Generated on: 2026-12-02 22:44:26
 
 | Keymap | Mode | Action / Description |
 | :--- | :--- | :--- |
@@ -14,7 +14,8 @@ Generated on: 2026-11-25 19:55:07
 | **`<C-P>`** | Normal | Harpoon: Previous File |
 | **`<C-Right>`** | Normal | Increase Window Width |
 | **`<C-S>`** | Insert | vim.lsp.buf.signature_help() |
-| **`<C-T>`** | Normal | Toggle terminal |
+| **`<C-T>`** | Insert | Toggle Terminal |
+| **`<C-T>`** | Normal | Toggle Terminal |
 | **`<C-U>`** | Normal | Scroll half page up (centered) |
 | **`<C-Up>`** | Normal | Increase Window Height |
 | **`<C-W><C-D>`** | Normal | Show diagnostics under the cursor |

@@ -124,6 +124,37 @@ return {
           ["~"] = { "actions.cd", opts = { scope = "tab" }, desc = ":tcd to current directory" },
           ["gs"] = "actions.change_sort",
           ["gx"] = "actions.open_external",
+          ["gt"] = {
+            desc = "Open ToggleTerm in target directory",
+            callback = function()
+              local oil = require("oil")
+              local dir = oil.get_current_dir()
+              if not dir then
+                return
+              end
+              local entry = oil.get_cursor_entry()
+              local target_dir = dir
+              if entry and entry.name ~= ".." and vim.fn.isdirectory(dir .. entry.name) == 1 then
+                target_dir = dir .. entry.name
+              end
+              target_dir = vim.fs.normalize(target_dir)
+
+              if vim.api.nvim_win_get_config(0).relative ~= "" then
+                oil.close()
+              end
+
+              local terms = require("toggleterm.terminal")
+              local term, is_new = terms.get_or_create_term(1, target_dir)
+              if not term:is_open() then
+                term:open()
+              else
+                term:focus()
+              end
+              if not is_new then
+                term:change_dir(target_dir, false)
+              end
+            end,
+          },
           ["g."] = "actions.toggle_hidden",
           ["g\\"] = "actions.toggle_trash",
           ["gd"] = {

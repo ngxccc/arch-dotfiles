@@ -17,19 +17,4 @@ return {
       })
     end,
   },
-
-  -- 2. MeanderingProgrammer/render-markdown.nvim: Render Markdown visually directly inside Neovim
-  {
-    "MeanderingProgrammer/render-markdown.nvim",
-    dependencies = { "nvim-treesitter/nvim-treesitter" }, -- Requires Treesitter for rendering
-    ft = { "markdown" },
-    opts = {
-      anti_conceal = {
-        enabled = false, -- Disable anti-conceal on CursorMoved to eliminate cursor movement lag
-      },
-      latex = {
-        enabled = false, -- Disable latex converter checks to avoid process overhead
-      },
-    },
-  },
 }

@@ -1,3 +1,9 @@
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/ngxc
+    IdentitiesOnly yes
+
 Host ngxc
     HostName github.com
     User git

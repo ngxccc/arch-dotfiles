@@ -17,6 +17,7 @@ x-scheme-handler/apidog=apidog.desktop
 inode/directory=thunar.desktop
 application/pdf=com.google.Chrome.desktop
 application/x-trash=nvim.desktop
+x-scheme-handler/zalo=alolite-desktop-handler.desktop
 
 [Added Associations]
 image/png=imv.desktop;
