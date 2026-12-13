@@ -1,6 +1,6 @@
 # 🚀 Automatically Generated Neovim Keymaps
 
-Generated on: 2026-12-13 08:57:13
+Generated on: 2026-12-13 09:51:18
 
 | Keymap | Mode | Action / Description |
 | :--- | :--- | :--- |
@@ -19,6 +19,7 @@ Generated on: 2026-12-13 08:57:13
 | **`<C-Up>`** | Normal | Increase Window Height |
 | **`<C-W><C-D>`** | Normal | Show diagnostics under the cursor |
 | **`<C-W>d`** | Normal | Show diagnostics under the cursor |
+| **`<Esc>`** | Normal | Clear multicursors on Esc |
 | **`<F10>`** | Normal | Debug: Step Over |
 | **`<F11>`** | Normal | Debug: Step Into |
 | **`<F12>`** | Normal | Debug: Step Out |
@@ -149,7 +150,6 @@ Generated on: 2026-12-13 08:57:13
 | **`K`** | Normal | LSP Hover Info |
 | **`L`** | Normal | Move to end of line |
 | **`L`** | Visual | Move to end of line |
-| **`Q`** | Normal | Disable macro replay / Ex mode |
 | **`[<leader>`** | Normal | Add empty line above cursor |
 | **`[D`** | Normal | Jump to the first diagnostic in the current buffer |
 | **`[F`** | Normal | Previous Function End |

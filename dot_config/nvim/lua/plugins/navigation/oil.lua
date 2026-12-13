@@ -63,7 +63,7 @@ return {
         },
         win_options = {
           signcolumn = "auto:2",
-          winbar = "%!v:lua.get_oil_winbar()",
+          winbar = "%!v:lua.require('config.path').oil_winbar()",
         },
         view_options = {
           show_hidden = true,
@@ -133,7 +133,8 @@ return {
               end
               local entry = oil.get_cursor_entry()
               local target_dir = dir
-              if entry and entry.name ~= ".." and vim.fn.isdirectory(dir .. entry.name) == 1 then
+              local st = entry and vim.uv.fs_stat(dir .. entry.name)
+              if entry and entry.name ~= ".." and st and st.type == "directory" then
                 target_dir = dir .. entry.name
               end
               target_dir = vim.fs.normalize(target_dir)
@@ -207,16 +208,6 @@ return {
         git_status.setup({
           show_ignored = false,
         })
-      end
-    end,
-    init = function()
-      function _G.get_oil_winbar()
-        local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid or 0)
-        local dir = require("oil").get_current_dir(bufnr)
-        if dir then
-          return "   " .. vim.fn.fnamemodify(dir, ":~")
-        end
-        return ""
       end
     end,
   },

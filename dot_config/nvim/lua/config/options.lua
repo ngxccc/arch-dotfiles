@@ -26,6 +26,7 @@ set.smartcase = true
 set.termguicolors = true
 set.background = "dark"
 set.signcolumn = "yes"
+set.winborder = "rounded"
 
 set.cursorline = true
 
@@ -54,9 +55,17 @@ if not vim.env.PATH:find(mason_bin, 1, true) then
 end
 
 set.cmdheight = 0
+set.messagesopt:append("timeout:5000")
+require("vim._core.ui2").enable({
+  enable = true,
+  msg = {
+    targets = "cmd",
+    dialog = { height = 0.5 },
+    msg = { height = 0.5 },
+    pager = { height = 0.999 },
+  },
+})
 set.wrap = false
-set.linebreak = false
-set.breakindent = false
 
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("AutoCreateDir", { clear = true }),
@@ -65,7 +74,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
       return
     end
     local file = vim.uv.fs_realpath(event.match) or event.match
-    vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
+    vim.fs.mkdir(vim.fs.dirname(vim.fs.abspath(file)), { parents = true })
   end,
 })
 

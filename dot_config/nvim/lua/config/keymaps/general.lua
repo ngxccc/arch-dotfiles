@@ -22,7 +22,15 @@ vim.keymap.set("i", "<C-c>", "<Esc>", { desc = "Escape insert mode properly" })
 
 vim.keymap.set("n", "q", "<nop>", { desc = "Disable macro recording" })
 vim.keymap.set({ "n", "x" }, "@", "<nop>", { desc = "Disable macro playback" })
-vim.keymap.set("n", "Q", "<nop>", { desc = "Disable macro replay / Ex mode" })
+
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+vim.keymap.set("n", "<Esc>", function()
+  if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+    return ""
+  end
+  return "<Esc>"
+end, { expr = true, silent = true, desc = "Clear multicursors on Esc" })
 
 vim.keymap.set("n", "<leader>Ss", function()
   vim.cmd("mksession! ~/.local/share/nvim/last_session.vim")

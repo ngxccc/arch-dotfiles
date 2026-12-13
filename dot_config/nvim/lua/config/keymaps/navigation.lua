@@ -92,7 +92,8 @@ local function show_file_info()
   end
   local format = vim.bo[bufnr].fileformat
 
-  local size_bytes = vim.fn.getfsize(filepath)
+  local st = vim.uv.fs_stat(filepath)
+  local size_bytes = st and st.size or -1
   local size_str = ""
   if size_bytes >= 1048576 then
     size_str = string.format("%.2f MB", size_bytes / 1048576)
@@ -104,14 +105,14 @@ local function show_file_info()
     size_str = "new / unwritten"
   end
   local branch = ""
-  local ok_git, head = pcall(
-    vim.fn.systemlist,
-    "git -C "
-      .. vim.fn.shellescape(vim.fn.fnamemodify(filepath, ":h"))
-      .. " branch --show-current"
-  )
-  if ok_git and head and #head > 0 and head[1] ~= "" then
-    branch = head[1]
+  local ok_git, res = pcall(function()
+    return vim.system(
+      { "git", "-C", vim.fs.dirname(filepath), "branch", "--show-current" },
+      { text = true }
+    ):wait()
+  end)
+  if ok_git and res and res.code == 0 and res.stdout then
+    branch = vim.trim(res.stdout)
   end
 
   local diag_err =

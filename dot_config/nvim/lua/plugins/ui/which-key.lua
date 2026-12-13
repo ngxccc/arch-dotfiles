@@ -22,7 +22,7 @@ return {
       { "<leader>l", group = "LSP / Location" },
       { "<leader>m", group = "Markdown" },
       { "<leader>q", group = "Quickfix" },
-      { "<leader>r", group = "Rust" },
+      { "<leader>r", group = "Refactor / Rust" },
       { "<leader>s", group = "Search / Replace" },
       { "<leader>S", group = "Session" },
       { "<leader>t", group = "Tabs" },

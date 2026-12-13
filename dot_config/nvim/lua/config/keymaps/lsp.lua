@@ -7,13 +7,17 @@ vim.keymap.set(
 vim.keymap.set(
   "n",
   "[d",
-  vim.diagnostic.goto_prev,
+  function()
+    vim.diagnostic.jump({ count = -1 })
+  end,
   { desc = "Go to Previous Diagnostic" }
 )
 vim.keymap.set(
   "n",
   "]d",
-  vim.diagnostic.goto_next,
+  function()
+    vim.diagnostic.jump({ count = 1 })
+  end,
   { desc = "Go to Next Diagnostic" }
 )
 
@@ -77,7 +81,7 @@ vim.keymap.set("n", "<leader>lr", function()
   if vim.fn.exists(":VtsExec") == 2 then
     pcall(vim.cmd, "VtsExec restart_tsserver")
   end
-  vim.cmd("LspRestart")
+  vim.cmd("lsp restart")
   vim.cmd("edit")
   vim.notify("LSP & TS Cache reset successfully", vim.log.levels.INFO)
 end, { desc = "LSP & TS Diagnostics Restart" })

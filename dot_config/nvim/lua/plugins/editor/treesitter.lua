@@ -41,7 +41,7 @@ return {
         end
 
         pcall(vim.treesitter.start, bufnr)
-        vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.bo[bufnr].indentexpr = require("nvim-treesitter").indentexpr
       end,
     })
 
