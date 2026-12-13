@@ -10,7 +10,7 @@ Cấu hình Neovim native-first: buffer là dữ liệu, tabpage là workspace, 
 1. **Interactive Search**: `<leader>fk` (hoặc `:Telescope keymaps`) — tra toàn bộ keymap đang active, gồm cả buffer-local.
 2. **Auto-Export**: chạy `:ExportKeymaps` để regenerate **[KEYMAPS_AUTOGEN.md](./KEYMAPS_AUTOGEN.md)**.
    - Quét mode Normal / Visual / Operator / Insert / Terminal.
-   - Key LSP buffer-local lấy từ `lua/config/lsp_keymaps.lua` (SSOT dùng chung với `LspAttach`).
+   - Key LSP buffer-local lấy từ `lua/config/keymaps/lsp_attach.lua` (SSOT dùng chung với `LspAttach`).
    - Key nội bộ của blink.cmp không nằm trong `nvim_get_keymap()`, được ghi chú riêng trong file export.
 
 ---
@@ -22,7 +22,7 @@ Cấu hình Neovim native-first: buffer là dữ liệu, tabpage là workspace, 
 - **`nvim-lspconfig` + `mason.nvim`**: Native LSP (`vim.lsp.config`/`vim.lsp.enable`) cho Lua, Python, TS/JS, Go, Rust, HTML/CSS/JSON, Tailwind, Prisma, SQL.
   - Mason được lazy-load qua `cmd`, nên `:Mason` / `:MasonInstall` / `:MasonLog` / `:MasonToolsInstall` luôn dùng được ngay từ buffer đầu tiên (trước đây lỗi `E492: Not an editor command: Mason`). Mở nhanh bằng `<leader>cm`.
 - **`blink.cmp`**: Completion engine (LSP + snippets + path + buffer). `<Tab>` accept gợi ý / nhảy snippet placeholder, `<C-j>`/`<C-k>` chọn item, `<CR>` accept item đang chọn.
-- **`conform.nvim`**: Format on save, có condition theo config repo (`oxfmt` → `biome` → `prettier`; `stylua`, `ruff_format`, `goimports`+`gofumpt`, `rumdl`, `taplo`, `sql_formatter`).
+- **`conform.nvim`**: Format on save, có condition theo config repo (`oxfmt` → `prettier`; `stylua`, `ruff_format`, `goimports`+`gofumpt`, `rumdl`, `taplo`, `sql_formatter`).
 - **`nvim-lint`**: Lint on save (`selene` cho Lua, `shellcheck` cho Shell, `hadolint` cho Dockerfile, `rumdl` cho Markdown, `yamllint` cho YAML, `oxlint` khi repo có `.oxlintrc.json`, `golangci-lint` cho Go) + **`actionlint`** cho riêng `.github/workflows/*.yml|yaml`. Python dùng pyright + ruff LSP; mypy để CI.
 - **`rustaceanvim` + `crates.nvim`**: Rust IDE (clippy on save, DAP codelldb, runnables/testables) và quản lý dependency Cargo.toml.
 - **`nvim-dap` + `nvim-dap-ui` + virtual text**: Debug Go/Rust, breakpoint, REPL, evaluate.

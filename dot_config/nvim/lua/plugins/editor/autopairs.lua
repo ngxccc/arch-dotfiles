@@ -4,21 +4,20 @@ return {
 
   opts = {
     check_ts = true,
-    -- Big files: skip autopairs to avoid forcing a Treesitter parse
     enabled = function(bufnr)
-      return not _G.is_big_file(bufnr)
+      return not require("config.bigfile").is_big_file(bufnr)
     end,
     ts_config = {
-      lua = { "string", "source" }, -- ignore pairs inside both string and raw source nodes in Lua
+      lua = { "string", "source" },
       javascript = { "template_string" },
-      java = false, -- TS check on Java can be sluggish; disable to avoid edge-case lag
+      java = false,
     },
-    disable_filetype = { "TelescopePrompt" }, -- prevent autopairs from interfering in search prompts
+    disable_filetype = { "TelescopePrompt" },
     fast_wrap = {
-      map = "<M-e>", -- press Alt + E to instantly wrap with brackets (FastWrap mechanism)
+      map = "<M-e>",
       chars = { "{", "[", "(", "\"", "'" },
       pattern = string.gsub([[ [%'%"%)%>%]%)%}%,] ]], "%s+", ""),
-      offset = 0, -- cursor offset after wrapping
+      offset = 0,
       end_key = "$",
       keys = "qwertyuiopzxcvbnmasdfghjkl",
       check_comma = true,

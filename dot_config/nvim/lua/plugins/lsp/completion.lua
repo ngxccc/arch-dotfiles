@@ -1,7 +1,7 @@
 return {
   {
     "saghen/blink.cmp",
-    version = "*", -- Load prebuilt compatible binary
+    version = "*",
     dependencies = { "rafamadriz/friendly-snippets" },
     event = "InsertEnter",
     opts = {
@@ -10,8 +10,6 @@ return {
         ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
         ["<C-e>"] = { "hide", "fallback" },
         ["<CR>"] = { "accept", "fallback" },
-        -- Tab: uu tien accept goi y dang hien (ke ca khi chua select),
-        -- chi nhay sang placeholder snippet khi menu khong hien.
         ["<Tab>"] = {
           function(cmp)
             if cmp.is_menu_visible() then return cmp.select_and_accept() end

@@ -21,7 +21,6 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Setup lazy.nvim with structured subdirectories for better modularity
 require("lazy").setup({
   spec = {
     { import = "plugins.ui" },

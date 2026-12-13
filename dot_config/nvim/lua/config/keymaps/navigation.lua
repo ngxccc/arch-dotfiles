@@ -1,6 +1,3 @@
--- 🚀 NAVIGATION, WINDOWS, TABS & BUFFERS
-
--- 🏃 MOTIONS & BASIC EDITING
 vim.keymap.set("v", ">", ">gv", { desc = "Indent and keep selection" })
 vim.keymap.set("v", "<", "<gv", { desc = "Outdent and keep selection" })
 vim.keymap.set("v", "H", "^", { desc = "Move to start of line" })
@@ -32,7 +29,6 @@ vim.keymap.set(
   { silent = true, desc = "Search Highlight Clear" }
 )
 
--- 🔍 SEARCH & REPLACE (<leader>s group)
 vim.keymap.set(
   "n",
   "<leader>sb",
@@ -40,7 +36,6 @@ vim.keymap.set(
   { desc = "Search & Replace word in buffer" }
 )
 
--- 📑 TAB MANAGEMENT (<leader>t group & bracket motions)
 vim.keymap.set(
   "n",
   "<leader>ta",
@@ -74,7 +69,6 @@ vim.keymap.set(
 vim.keymap.set("n", "]t", "gt", { desc = "Next Tab" })
 vim.keymap.set("n", "[t", "gT", { desc = "Previous Tab" })
 
--- 📦 BUFFERS (<leader>b group & Alternate Toggle)
 local function show_file_info()
   local bufnr = vim.api.nvim_get_current_buf()
   local filepath = vim.api.nvim_buf_get_name(bufnr)
@@ -128,7 +122,7 @@ local function show_file_info()
     or string.format("%d Error(s), %d Warning(s)", diag_err, diag_warn)
 
   local info_lines = {
-    "", -- Dòng trống để đẩy Path xuống hàng riêng biệt, không bị dính vào header
+    "",
     string.format("󰈚 Path:     %s", rel_path),
     string.format("󰉋 Size:     %s", size_str),
     string.format("󰌷 Type:     %s", file_type),
@@ -212,7 +206,6 @@ vim.keymap.set("n", "<leader>bo", function()
   end
 end, { desc = "Buffer Delete Others" })
 
--- 🪟 WINDOW MANAGEMENT & NAVIGATION (<leader>w group)
 vim.keymap.set(
   "n",
   "<leader>wv",
@@ -238,7 +231,6 @@ vim.keymap.set(
   { desc = "Close Other Windows" }
 )
 
--- Window Resizing & Cycling
 vim.keymap.set(
   "n",
   "<C-Up>",

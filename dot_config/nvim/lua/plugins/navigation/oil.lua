@@ -79,7 +79,6 @@ return {
             if not st.is_git then
               return vim.startswith(name, ".")
             end
-            -- Dim ONLY files and directories that are truly matched by .gitignore
             return st.ignored[name] == true
           end,
         },
@@ -175,11 +174,7 @@ return {
               local entry = require("oil").get_cursor_entry()
               local dir = require("oil").get_current_dir()
               if entry and dir then
-                local full_path = dir .. entry.name
-                local rel_path = vim.fn.fnamemodify(full_path, ":.")
-                vim.fn.setreg("+", rel_path)
-                vim.fn.setreg('"', rel_path)
-                vim.notify("Copied relative path: " .. rel_path, vim.log.levels.INFO)
+                require("config.path").yank(dir .. entry.name, "rel")
               end
             end,
           },
@@ -189,10 +184,7 @@ return {
               local entry = require("oil").get_cursor_entry()
               local dir = require("oil").get_current_dir()
               if entry and dir then
-                local full_path = vim.fn.fnamemodify(dir .. entry.name, ":p")
-                vim.fn.setreg("+", full_path)
-                vim.fn.setreg('"', full_path)
-                vim.notify("Copied absolute path: " .. full_path, vim.log.levels.INFO)
+                require("config.path").yank(dir .. entry.name, "abs")
               end
             end,
           },
@@ -201,9 +193,7 @@ return {
             callback = function()
               local entry = require("oil").get_cursor_entry()
               if entry then
-                vim.fn.setreg("+", entry.name)
-                vim.fn.setreg('"', entry.name)
-                vim.notify("Copied filename: " .. entry.name, vim.log.levels.INFO)
+                require("config.path").yank(entry.name, "name")
               end
             end,
           },

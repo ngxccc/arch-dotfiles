@@ -1,5 +1,4 @@
 return {
-  -- 1. selimacerbas/markdown-preview.nvim: Pure Lua Markdown preview (no Node.js/npm required)
   {
     "selimacerbas/markdown-preview.nvim",
     dependencies = { "selimacerbas/live-server.nvim" },

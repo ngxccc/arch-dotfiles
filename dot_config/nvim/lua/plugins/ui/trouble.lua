@@ -4,7 +4,7 @@ return {
   opts = {
     modes = {
       diagnostics = {
-        mode = "diagnostics", -- Display project-wide diagnostics
+        mode = "diagnostics",
       },
     },
   },

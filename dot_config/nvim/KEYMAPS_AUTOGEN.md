@@ -1,6 +1,6 @@
 # 🚀 Automatically Generated Neovim Keymaps
 
-Generated on: 2026-12-02 22:44:26
+Generated on: 2026-12-13 08:57:13
 
 | Keymap | Mode | Action / Description |
 | :--- | :--- | :--- |
@@ -14,8 +14,7 @@ Generated on: 2026-12-02 22:44:26
 | **`<C-P>`** | Normal | Harpoon: Previous File |
 | **`<C-Right>`** | Normal | Increase Window Width |
 | **`<C-S>`** | Insert | vim.lsp.buf.signature_help() |
-| **`<C-T>`** | Insert | Toggle Terminal |
-| **`<C-T>`** | Normal | Toggle Terminal |
+| **`<C-T>`** | Normal | Toggle terminal |
 | **`<C-U>`** | Normal | Scroll half page up (centered) |
 | **`<C-Up>`** | Normal | Increase Window Height |
 | **`<C-W><C-D>`** | Normal | Show diagnostics under the cursor |
@@ -24,6 +23,10 @@ Generated on: 2026-12-02 22:44:26
 | **`<F11>`** | Normal | Debug: Step Into |
 | **`<F12>`** | Normal | Debug: Step Out |
 | **`<F5>`** | Normal | Debug: Continue |
+| **`<Plug>(nvim-dir-open)`** | Normal | Open directory entry |
+| **`<Plug>(nvim-dir-reload)`** | Normal | Reload directory |
+| **`<Plug>(nvim-dir-up)`** | Normal | Open parent directory |
+| **`<Plug>(nvim-zip-extract)`** | Normal | Extract zip archive entry |
 | **`<S-Tab>`** | Insert | vim.snippet.jump if active, otherwise <S-Tab> |
 | **`<Tab>`** | Insert | vim.snippet.jump if active, otherwise <Tab> |
 | **`<leader>1`** | Normal | Harpoon: File 1 |
@@ -216,5 +219,63 @@ Generated on: 2026-12-02 22:44:26
 | **`zR`** | Normal | Open All Folds (UFO) |
 | **`zm`** | Normal | Close Folds With (UFO) |
 | **`zr`** | Normal | Open Folds Except Kinds (UFO) |
+
+## 🦀 Rust & Cargo.toml (Buffer-local)
+
+| Keymap | Mode | Action / Description |
+| :--- | :--- | :--- |
+| **`<leader>cD`** | Normal | Crates: Open Documentation |
+| **`<leader>cP`** | Normal | Crates: Upgrade All Crates |
+| **`<leader>cU`** | Normal | Crates: Update All Crates |
+| **`<leader>ca`** | Normal | Rust: Code Action |
+| **`<leader>ca`** | Visual | Rust: Code Action |
+| **`<leader>cc`** | Normal | Crates: Open Crates.io |
+| **`<leader>cd`** | Normal | Crates: Show Dependencies |
+| **`<leader>cf`** | Normal | Crates: Show Features |
+| **`<leader>ch`** | Normal | Crates: Open Homepage |
+| **`<leader>cp`** | Normal | Crates: Upgrade Crate |
+| **`<leader>ct`** | Normal | Crates: Toggle Info |
+| **`<leader>cu`** | Normal | Crates: Update Crate |
+| **`<leader>cv`** | Normal | Crates: Show Versions |
+| **`<leader>rc`** | Normal | Rust: Open Cargo.toml |
+| **`<leader>rd`** | Normal | Rust: Debuggables (DAP) |
+| **`<leader>re`** | Normal | Rust: Explain Error |
+| **`<leader>rm`** | Normal | Rust: Expand Macro |
+| **`<leader>ro`** | Normal | Rust: Open Docs (docs.rs) |
+| **`<leader>rp`** | Normal | Rust: Parent Module |
+| **`<leader>rr`** | Normal | Rust: Runnables (Run/Test) |
+| **`<leader>rt`** | Normal | Rust: Testables |
+| **`K`** | Normal | Rust: Hover Actions |
+
+## 📂 Oil.nvim (Buffer-local)
+
+| Keymap | Mode | Action / Description |
+| :--- | :--- | :--- |
+| **`-`** | Normal | actions.parent |
+| **`<C-c>`** | Normal | actions.close |
+| **`<C-f>`** | Normal | Phóng to toàn màn hình |
+| **`<C-h>`** | Normal | Open in horizontal split |
+| **`<C-l>`** | Normal | Refresh directory and Git status cache |
+| **`<C-p>`** | Normal | actions.preview |
+| **`<C-s>`** | Normal | Open in vertical split |
+| **`<C-t>`** | Normal | Open in new tab |
+| **`<CR>`** | Normal | actions.select |
+| **`<Esc>`** | Normal | actions.close |
+| **`_`** | Normal | actions.open_cwd |
+| **```** | Normal | actions.cd |
+| **`g.`** | Normal | actions.toggle_hidden |
+| **`g?`** | Normal | actions.show_help |
+| **`g\`** | Normal | actions.toggle_trash |
+| **`gd`** | Normal | Toggle file detail view |
+| **`gs`** | Normal | actions.change_sort |
+| **`gt`** | Normal | Open ToggleTerm in target directory |
+| **`gx`** | Normal | actions.open_external |
+| **`g~`** | Normal | actions.cd |
+| **`q`** | Normal | actions.close |
+| **`y.`** | Normal | Yank entry path (current register) |
+| **`ya`** | Normal | Copy absolute path to clipboard |
+| **`yn`** | Normal | Copy filename to clipboard |
+| **`yp`** | Normal | Copy relative path to clipboard |
+| **`~`** | Normal | :tcd to current directory |
 
 > Blink.cmp insert-mode keys (`<Tab>`, `<S-Tab>`, `<C-j>`, `<C-k>`, `<C-Space>`, `<C-e>`, `<CR>`, `<C-f>`, `<C-b>`, `<C-x>`) are internal to blink.cmp and do not appear in `nvim_get_keymap()`.

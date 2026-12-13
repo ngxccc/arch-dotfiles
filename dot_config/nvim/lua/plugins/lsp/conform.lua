@@ -8,24 +8,22 @@ return {
       python = { "ruff_format" },
       sh = { "shfmt" },
       bash = { "shfmt" },
-      javascript = { "oxfmt", "biome", "prettier", stop_after_first = true },
-      typescript = { "oxfmt", "biome", "prettier", stop_after_first = true },
+      javascript = { "oxfmt", "prettier", stop_after_first = true },
+      typescript = { "oxfmt", "prettier", stop_after_first = true },
       javascriptreact = {
         "oxfmt",
-        "biome",
         "prettier",
         stop_after_first = true,
       },
       typescriptreact = {
         "oxfmt",
-        "biome",
         "prettier",
         stop_after_first = true,
       },
       css = { "prettier" },
       html = { "prettier" },
-      json = { "oxfmt", "biome", "prettier", stop_after_first = true },
-      jsonc = { "oxfmt", "biome", "prettier", stop_after_first = true },
+      json = { "oxfmt", "prettier", stop_after_first = true },
+      jsonc = { "oxfmt", "prettier", stop_after_first = true },
       markdown = { "rumdl", "prettier" },
       go = { "goimports", "gofumpt" },
       sql = { "sql_formatter" },
@@ -36,8 +34,7 @@ return {
     require("conform").setup({
       formatters_by_ft = formatters,
       format_on_save = function(bufnr)
-        -- Never block saving huge files with a formatter
-        if _G.is_big_file(bufnr) then
+        if require("config.bigfile").is_big_file(bufnr) then
           return nil
         end
         return {
@@ -48,34 +45,20 @@ return {
       formatters = {
         oxfmt = {
           condition = function(_, ctx)
-            if not ctx.filename or ctx.filename == "" then
-              return false
-            end
-            return #vim.fs.find(
-              { ".oxfmtrc.json", ".oxfmtrc" },
-              { path = ctx.dirname, upward = true }
-            ) > 0
-          end,
-        },
-        biome = {
-          condition = function(_, ctx)
-            if not ctx.filename or ctx.filename == "" then
-              return false
-            end
-            return #vim.fs.find(
-              { "biome.json", "biome.jsonc" },
-              { path = ctx.dirname, upward = true }
-            ) > 0
+            return require("config.project_config").has_config(
+              ctx.dirname,
+              { ".oxfmtrc.json", ".oxfmtrc" }
+            )
           end,
         },
         prettier = {
           condition = function(_, ctx)
             if not ctx.filename or ctx.filename == "" then
-              return true -- Prettier acts as fallback for unnamed buffers
+              return true
             end
 
-            -- Check if prettier config exists
-            local has_prettier = #vim.fs.find({
+            local pc = require("config.project_config")
+            local has_prettier = pc.has_config(ctx.dirname, {
               ".prettierrc",
               ".prettierrc.json",
               ".prettierrc.yml",
@@ -87,24 +70,12 @@ return {
               "prettier.config.js",
               "prettier.config.cjs",
               "prettier.config.mjs",
-            }, { path = ctx.dirname, upward = true }) > 0
-
+            })
             if has_prettier then
               return true
             end
 
-            -- Check if oxfmt or biome config exists
-            local has_oxfmt = #vim.fs.find(
-              { ".oxfmtrc.json", ".oxfmtrc" },
-              { path = ctx.dirname, upward = true }
-            ) > 0
-            local has_biome = #vim.fs.find(
-              { "biome.json", "biome.jsonc" },
-              { path = ctx.dirname, upward = true }
-            ) > 0
-
-            -- If neither oxfmt nor biome config exists, prettier acts as fallback
-            return not (has_oxfmt or has_biome)
+            return not pc.has_config(ctx.dirname, { ".oxfmtrc.json", ".oxfmtrc" })
           end,
         },
         sql_formatter = {

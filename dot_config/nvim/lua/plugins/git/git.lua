@@ -1,11 +1,9 @@
 return {
-  -- 1. vim-fugitive: The go-to Git CLI command interface
   {
     "tpope/vim-fugitive",
     cmd = { "G", "Git", "Gdiffsplit", "Gread", "Gwrite", "Ggrep", "GMove", "GDelete", "GBrowse" },
   },
 
-  -- 2. Diffview: VS Code-style diff viewer and conflict resolver
   {
     "sindrets/diffview.nvim",
     cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFileHistory" },
@@ -31,18 +29,10 @@ return {
             { "n", "<cr>", actions.focus_entry, { desc = "Open the diff and focus it" } },
           },
         },
-        hooks = {
-          diff_buf_read = function(bufnr)
-            for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
-              vim.lsp.buf_detach_client(bufnr, client.id)
-            end
-          end,
-        },
       }
     end,
   },
 
-  -- 3. Neogit: Native Source Control Panel interface and Git Graph
   {
     "NeogitOrg/neogit",
     dependencies = {

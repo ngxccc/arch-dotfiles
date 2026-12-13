@@ -1,5 +1,3 @@
--- 🌿 GIT SHORTCUTS (<leader>g group)
-
 vim.keymap.set("n", "<leader>gs", "<cmd>Telescope git_status<cr>", { desc = "Git Status (Changed Files Popup)" })
 vim.keymap.set("n", "<leader>gb", "<cmd>Telescope git_branches<cr>", { desc = "Git Branches Popup" })
 vim.keymap.set("n", "<leader>gl", "<cmd>Telescope git_commits<cr>", { desc = "Git Commit Log Popup" })
@@ -37,7 +35,6 @@ vim.keymap.set("n", "<leader>ga", with_gitsigns(function(gs)
   vim.notify("Staged current buffer successfully", vim.log.levels.INFO)
 end), { desc = "Git Add (Stage) Current File" })
 
--- 🔍 GITSIGNS HUNK NAVIGATION & ACTIONS
 vim.keymap.set("n", "]h", nav_hunk("next", "]c"), { desc = "Next Git Hunk" })
 vim.keymap.set("n", "[h", nav_hunk("prev", "[c"), { desc = "Previous Git Hunk" })
 

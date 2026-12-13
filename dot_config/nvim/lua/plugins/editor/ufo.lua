@@ -11,14 +11,12 @@ return {
     { "zm", function() require("ufo").closeFoldsWith() end, desc = "Close Folds With (UFO)" },
   },
   init = function()
-    -- Configure visual code fold display
-    vim.o.foldcolumn = "1"     -- Display fold indicator column on the left side of lines (similar to VS Code)
-    vim.o.foldlevel = 99       -- High default value to prevent auto-closing folds when opening a new file
-    vim.o.foldlevelstart = 99  -- Start new files with all folds open
-    vim.o.foldenable = true    -- Enable code folding by default
+    vim.o.foldcolumn = "1"
+    vim.o.foldlevel = 99
+    vim.o.foldlevelstart = 99
+    vim.o.foldenable = true
   end,
   config = function()
-    -- Handler function to render decorative virtual text next to folded lines (e.g., " 󰁂 15 lines ")
     local handler = function(virtText, lnum, endLnum, width, truncate)
       local newVirtText = {}
       local suffix = (" 󰁂 %d lines "):format(endLnum - lnum)
@@ -48,11 +46,9 @@ return {
 
     require("ufo").setup({
       provider_selector = function(bufnr)
-        -- Big files: disable folding (avoids Treesitter/indent provider cost)
-        if _G.is_big_file(bufnr) then
+        if require("config.bigfile").is_big_file(bufnr) then
           return nil
         end
-        -- Prefer Treesitter (fast and accurate), with automatic fallback to Indent
         return { "treesitter", "indent" }
       end,
       fold_virt_text_handler = handler,

@@ -9,22 +9,20 @@ return {
         section_separators = { left = "", right = "" },
       },
       sections = {
-        -- Left side
         lualine_a = { "mode" },
         lualine_b = { "diagnostics" },
         lualine_c = {
           {
             "filename",
-            path = 1, -- 🚀 1: Relative Path (ví dụ: src/database/database.module.ts)
+            path = 1,
             fmt = function(name)
-              if name:match("^oil://") then
-                local dir = name:gsub("^oil://", "")
+              local dir = require("config.path").strip_oil(name)
+              if dir then
                 return vim.fn.fnamemodify(dir, ":~")
               end
               return name
             end,
           },
-          -- 🛠️ Custom component to indicate when a macro is being recorded
           {
             function()
               local reg = vim.fn.reg_recording()
@@ -40,9 +38,7 @@ return {
           },
         },
 
-        -- Right side
         lualine_x = {
-          -- 🛠️ Custom component to show active LSP clients (đã loại bỏ utf-8, fileformat, filetype rác)
           {
             function()
               local buf_clients = vim.lsp.get_clients({ bufnr = 0 })
@@ -57,7 +53,6 @@ return {
             end,
             icon = " ",
             color = { fg = "#cba6f7", gui = "bold" },
-            -- 🚀 Ẩn bớt text LSP khi màn hình quá hẹp (< 80 cột) để ưu tiên số 1 cho File Path
             cond = function()
               return vim.o.columns > 80
             end,

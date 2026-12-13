@@ -36,12 +36,10 @@ return {
     local dap = require("dap")
     local dapui = require("dapui")
 
-    -- 1. Setup Virtual Text
     require("nvim-dap-virtual-text").setup({
       commented = true,
     })
 
-    -- 2. Setup DAP UI
     dapui.setup({
       layouts = {
         {
@@ -65,7 +63,6 @@ return {
       },
     })
 
-    -- 3. Auto open/close DAP UI
     dap.listeners.after.event_initialized["dapui_config"] = function()
       dapui.open()
     end
@@ -76,7 +73,6 @@ return {
       dapui.close()
     end
 
-    -- 4. Setup Mason DAP
     require("mason-nvim-dap").setup({
       ensure_installed = {
         "delve",
@@ -85,7 +81,6 @@ return {
       automatic_installation = true,
       handlers = {},
     })
-    -- 6. Custom Icons & Highlights for Breakpoints
     vim.api.nvim_set_hl(0, "DapBreakpoint", { fg = "#e51400" })
     vim.api.nvim_set_hl(0, "DapBreakpointRejected", { fg = "#424242" })
     vim.api.nvim_set_hl(0, "DapStopped", { fg = "#e0af68", bg = "#292e42", bold = true })

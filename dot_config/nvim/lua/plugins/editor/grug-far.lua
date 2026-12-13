@@ -7,7 +7,6 @@ return {
         extraArgs = "--hidden --glob !.git",
       },
       astgrep = {
-        -- `sg` is compiled as an alias of `ast-grep`; grug-far wants the full name
         path = "ast-grep",
       },
       ["astgrep-rules"] = {

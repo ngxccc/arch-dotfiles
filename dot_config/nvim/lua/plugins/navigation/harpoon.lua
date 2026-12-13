@@ -68,7 +68,6 @@ return {
       end,
       desc = "Harpoon: Next File",
     },
-    -- Direct 1-4 index jumps (Instant 0ms file switching)
     { "<leader>1", function() require("harpoon"):list():select(1) end, desc = "Harpoon: File 1" },
     { "<leader>2", function() require("harpoon"):list():select(2) end, desc = "Harpoon: File 2" },
     { "<leader>3", function() require("harpoon"):list():select(3) end, desc = "Harpoon: File 3" },
