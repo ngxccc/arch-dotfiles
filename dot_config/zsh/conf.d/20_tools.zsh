@@ -12,9 +12,9 @@ if command -v keychain >/dev/null 2>&1; then
   eval "$(keychain --eval --quiet --noask ngxc)"
 fi
 
-# Fast Node Manager (fnm)
-if command -v fnm >/dev/null 2>&1; then
-  eval "$(mise env --use-on-cd --shell zsh)"
+# Mise (Polyglot Runtime Manager)
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh)"
 fi
 
 # Zoxide (Smart cd)
