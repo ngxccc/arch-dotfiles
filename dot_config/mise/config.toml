@@ -1,0 +1,9 @@
+[tools]
+bun = "latest"
+node = "lts"
+go = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = [
+  "node",
+] # tự đọc .nvmrc / .node-version cũ

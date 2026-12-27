@@ -14,7 +14,6 @@ bluez-utils
 bottom
 brightnessctl
 btrfs-progs
-bun
 cargo-flamegraph
 chezmoi
 clang
@@ -35,7 +34,6 @@ fcitx5-gtk
 fcitx5-qt
 fd
 file-roller
-fnm
 freerdp
 fzf
 gdu
@@ -43,7 +41,6 @@ gimp
 git
 github-cli
 gnome-keyring
-go
 grim
 gst-libav
 gst-plugin-pipewire
@@ -65,6 +62,7 @@ linux
 linux-firmware
 luacheck
 mako
+mise
 mold
 mpv
 nano

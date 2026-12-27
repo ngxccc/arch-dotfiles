@@ -17,9 +17,9 @@ export PATH="$PATH:$ANDROID_HOME/build-tools/36.0.0"
 # Ensure unique entries in PATH (ZSH typeset -U prevents duplicates)
 typeset -U PATH path
 path=(
-  /home/ngxc/.local/share/nvim/mason/bin
-  /home/ngxc/.bun/bin
-  /home/ngxc/.local/bin
+  $HOME/.local/share/nvim/mason/bin
+  $HOME/.bun/bin
+  $HOME/.local/bin
   $path
 )
 export PATH

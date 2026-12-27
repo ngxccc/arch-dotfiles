@@ -14,7 +14,7 @@ fi
 
 # Fast Node Manager (fnm)
 if command -v fnm >/dev/null 2>&1; then
-  eval "$(fnm env --use-on-cd --shell zsh)"
+  eval "$(mise env --use-on-cd --shell zsh)"
 fi
 
 # Zoxide (Smart cd)
