@@ -76,6 +76,7 @@ noto-fonts-cjk
 noto-fonts-emoji
 nwg-look
 obsidian
+opencode
 pavucontrol
 perf
 pipewire

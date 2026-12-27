@@ -33,13 +33,12 @@ return {
 
     require("conform").setup({
       formatters_by_ft = formatters,
-      format_on_save = function(bufnr)
+      format_after_save = function(bufnr)
         if require("config.bigfile").is_big_file(bufnr) then
           return nil
         end
         return {
-          timeout_ms = 1000,
-          lsp_fallback = true,
+          lsp_format = "fallback",
         }
       end,
       formatters = {

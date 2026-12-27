@@ -227,6 +227,18 @@
       "command": "/home/ngxc/.local/bin/codebase-memory-mcp",
       "args": [""],
     },
+    "rea": {
+      "command": "/home/ngxc/.local/share/fnm/node-versions/v26.12.1/installation/bin/node",
+      "args": [
+        "/home/ngxc/.bun/install/cache/.bunx-1000/rea-agents@latest/node_modules/.bin/rea",
+        "mcp"
+      ],
+      "env": {
+        "GHIDRA_INSTALL_DIR": "/usr/lib/ghidra",
+        "REA_MCP_INPUT_SCHEMA_PROFILE": "compact"
+      },
+      "timeout": 450
+    },
   },
   "lsp": {
     "markdownlint": {

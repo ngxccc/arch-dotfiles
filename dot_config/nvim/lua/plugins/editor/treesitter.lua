@@ -54,44 +54,34 @@ return {
       },
     })
 
-    vim.keymap.set({ "x", "o" }, "af", function()
-      require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
-    end, { desc = "Select outer function" })
+    local select_maps = {
+      { "af", "@function.outer", "Select outer function" },
+      { "if", "@function.inner", "Select inner function" },
+      { "ac", "@class.outer", "Select outer class" },
+      { "ic", "@class.inner", "Select inner class" },
+      { "aa", "@parameter.outer", "Select outer parameter" },
+      { "ia", "@parameter.inner", "Select inner parameter" },
+      { "ai", "@conditional.outer", "Select outer conditional" },
+      { "ii", "@conditional.inner", "Select inner conditional" },
+    }
+    for _, map in ipairs(select_maps) do
+      vim.keymap.set({ "x", "o" }, map[1], function()
+        require("nvim-treesitter-textobjects.select").select_textobject(map[2], "textobjects")
+      end, { desc = map[3] })
+    end
 
-    vim.keymap.set({ "x", "o" }, "if", function()
-      require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
-    end, { desc = "Select inner function" })
-
-    vim.keymap.set({ "x", "o" }, "ac", function()
-      require("nvim-treesitter-textobjects.select").select_textobject("@class.outer", "textobjects")
-    end, { desc = "Select outer class" })
-
-    vim.keymap.set({ "x", "o" }, "ic", function()
-      require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
-    end, { desc = "Select inner class" })
-
-    vim.keymap.set({ "n", "x", "o" }, "]f", function()
-      require("nvim-treesitter-textobjects.move").goto_next_start("@function.outer", "textobjects")
-    end, { desc = "Next Function Start" })
-
-    vim.keymap.set({ "n", "x", "o" }, "[f", function()
-      require("nvim-treesitter-textobjects.move").goto_previous_start("@function.outer", "textobjects")
-    end, { desc = "Previous Function Start" })
-
-    vim.keymap.set({ "n", "x", "o" }, "]F", function()
-      require("nvim-treesitter-textobjects.move").goto_next_end("@function.outer", "textobjects")
-    end, { desc = "Next Function End" })
-
-    vim.keymap.set({ "n", "x", "o" }, "[F", function()
-      require("nvim-treesitter-textobjects.move").goto_previous_end("@function.outer", "textobjects")
-    end, { desc = "Previous Function End" })
-
-    vim.keymap.set({ "n", "x", "o" }, "]c", function()
-      require("nvim-treesitter-textobjects.move").goto_next_start("@class.outer", "textobjects")
-    end, { desc = "Next Class Start" })
-
-    vim.keymap.set({ "n", "x", "o" }, "[c", function()
-      require("nvim-treesitter-textobjects.move").goto_previous_start("@class.outer", "textobjects")
-    end, { desc = "Previous Class Start" })
+    local move_maps = {
+      { "]f", "goto_next_start", "@function.outer", "Next Function Start" },
+      { "[f", "goto_previous_start", "@function.outer", "Previous Function Start" },
+      { "]F", "goto_next_end", "@function.outer", "Next Function End" },
+      { "[F", "goto_previous_end", "@function.outer", "Previous Function End" },
+      { "]c", "goto_next_start", "@class.outer", "Next Class Start" },
+      { "[c", "goto_previous_start", "@class.outer", "Previous Class Start" },
+    }
+    for _, map in ipairs(move_maps) do
+      vim.keymap.set({ "n", "x", "o" }, map[1], function()
+        require("nvim-treesitter-textobjects.move")[map[2]](map[3], "textobjects")
+      end, { desc = map[4] })
+    end
   end,
 }

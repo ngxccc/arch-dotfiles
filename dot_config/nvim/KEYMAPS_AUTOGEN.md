@@ -1,6 +1,6 @@
 # 🚀 Automatically Generated Neovim Keymaps
 
-Generated on: 2026-12-13 09:51:18
+Generated on: 2026-12-13 11:46:58
 
 | Keymap | Mode | Action / Description |
 | :--- | :--- | :--- |
@@ -105,7 +105,7 @@ Generated on: 2026-12-13 09:51:18
 | **`<leader>ln`** | Normal | Location List Next item |
 | **`<leader>lo`** | Normal | Location List Open |
 | **`<leader>lp`** | Normal | Location List Prev item |
-| **`<leader>lr`** | Normal | LSP & TS Diagnostics Restart |
+| **`<leader>lr`** | Normal | Reload Buffers, LSP & Lint |
 | **`<leader>lt`** | Normal | LSP Type Definition |
 | **`<leader>mS`** | Normal | Stop Markdown Preview Server |
 | **`<leader>mp`** | Normal | Toggle Markdown Preview (Browser) |
@@ -182,10 +182,14 @@ Generated on: 2026-12-13 09:51:18
 | **`]h`** | Normal | Next Git Hunk |
 | **`]n`** | Visual | Select next node |
 | **`]t`** | Normal | Next Tab |
+| **`aa`** | Operator | Select outer parameter |
+| **`aa`** | Visual | Select outer parameter |
 | **`ac`** | Operator | Select outer class |
 | **`ac`** | Visual | Select outer class |
 | **`af`** | Operator | Select outer function |
 | **`af`** | Visual | Select outer function |
+| **`ai`** | Operator | Select outer conditional |
+| **`ai`** | Visual | Select outer conditional |
 | **`an`** | Operator | Select parent (outer) node |
 | **`an`** | Visual | Select parent (outer) node |
 | **`gO`** | Normal | LSP Document Symbols |
@@ -206,12 +210,16 @@ Generated on: 2026-12-13 09:51:18
 | **`grx`** | Normal | LSP Run CodeLens |
 | **`gx`** | Normal | Opens filepath or URI under cursor with the system handler (file explorer, web browser, …) |
 | **`gx`** | Visual | Opens filepath or URI under cursor with the system handler (file explorer, web browser, …) |
+| **`ia`** | Operator | Select inner parameter |
+| **`ia`** | Visual | Select inner parameter |
 | **`ic`** | Operator | Select inner class |
 | **`ic`** | Visual | Select inner class |
 | **`if`** | Operator | Select inner function |
 | **`if`** | Visual | Select inner function |
 | **`ih`** | Operator | Select Git Hunk |
 | **`ih`** | Visual | Select Git Hunk |
+| **`ii`** | Operator | Select inner conditional |
+| **`ii`** | Visual | Select inner conditional |
 | **`in`** | Operator | Select child (inner) node |
 | **`in`** | Visual | Select child (inner) node |
 | **`q`** | Normal | Disable macro recording |

@@ -77,14 +77,30 @@ vim.keymap.set(
   { desc = "LSP Info Healthcheck" }
 )
 vim.keymap.set("n", "<leader>lr", function()
-  pcall(vim.diagnostic.reset, nil, 0)
+  vim.cmd("silent! checktime")
+  pcall(vim.diagnostic.reset)
   if vim.fn.exists(":VtsExec") == 2 then
     pcall(vim.cmd, "VtsExec restart_tsserver")
   end
-  vim.cmd("lsp restart")
-  vim.cmd("edit")
-  vim.notify("LSP & TS Cache reset successfully", vim.log.levels.INFO)
-end, { desc = "LSP & TS Diagnostics Restart" })
+  local clients = vim.lsp.get_clients()
+  if #clients > 0 then
+    local seen = {}
+    for _, client in ipairs(clients) do
+      if not seen[client.name] then
+        seen[client.name] = true
+        pcall(vim.cmd, "lsp restart " .. client.name)
+      end
+    end
+  end
+  if not vim.bo.modified and vim.bo.buftype == "" and vim.api.nvim_buf_get_name(0) ~= "" then
+    pcall(vim.cmd, "edit")
+  end
+  local ok_lint, lint = pcall(require, "lint")
+  if ok_lint then
+    lint.try_lint()
+  end
+  vim.notify("Reloaded buffers, LSP & lint cache", vim.log.levels.INFO)
+end, { desc = "Reload Buffers, LSP & Lint" })
 
 vim.keymap.set(
   "n",

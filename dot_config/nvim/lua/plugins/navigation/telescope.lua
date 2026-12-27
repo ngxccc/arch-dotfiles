@@ -97,6 +97,12 @@ return {
           },
         },
       },
+      pickers = {
+        lsp_definitions = { file_ignore_patterns = {} },
+        lsp_type_definitions = { file_ignore_patterns = {} },
+        lsp_implementations = { file_ignore_patterns = {} },
+        lsp_references = { file_ignore_patterns = {} },
+      },
       extensions = {
         ["ui-select"] = {
           require("telescope.themes").get_dropdown({}),

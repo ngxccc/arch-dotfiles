@@ -59,7 +59,7 @@ set.messagesopt:append("timeout:5000")
 require("vim._core.ui2").enable({
   enable = true,
   msg = {
-    targets = "cmd",
+    targets = "msg",
     dialog = { height = 0.5 },
     msg = { height = 0.5 },
     pager = { height = 0.999 },
@@ -75,6 +75,15 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     end
     local file = vim.uv.fs_realpath(event.match) or event.match
     vim.fs.mkdir(vim.fs.dirname(vim.fs.abspath(file)), { parents = true })
+  end,
+})
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+  group = vim.api.nvim_create_augroup("AutoReloadOnFocus", { clear = true }),
+  callback = function()
+    if vim.fn.getcmdwintype() == "" and vim.bo.buftype == "" then
+      vim.cmd("silent! checktime")
+    end
   end,
 })
 
