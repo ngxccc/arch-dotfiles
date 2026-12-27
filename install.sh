@@ -16,20 +16,13 @@ if ! command -v yay &>/dev/null; then
   rm -rf /tmp/yay
 fi
 
-# 2. Core Runtimes (FNM & Rustup)
+# 2. Core Runtimes
 echo "Setting up Dev Runtimes (Rust & Mise)..."
 sudo pacman -S --needed --noconfirm mise rustup
 
 if command -v rustup &>/dev/null; then
   echo "Configuring Rustup toolchain..."
   rustup default stable
-fi
-
-if command -v fnm &>/dev/null; then
-  echo "Configuring FNM..."
-  eval "$(fnm env --shell bash)"
-  fnm install --lts
-  fnm default lts
 fi
 
 # BUG: Ensure user-space binaries are strictly available in the current shell execution context
