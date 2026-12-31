@@ -2,8 +2,11 @@
 bun = "latest"
 node = "lts"
 go = "latest"
+dotnet = "lts"
+"github:ngxccc/bluetui" = { version = "latest", asset_pattern = "bluetui-x86_64-linux-musl", rename_exe = "bluetui" }
 
 [settings]
 idiomatic_version_file_enable_tools = [
   "node",
 ] # tự đọc .nvmrc / .node-version cũ
+minimum_release_age_excludes = ["github:ngxccc/bluetui"]

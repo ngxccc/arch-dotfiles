@@ -8,7 +8,6 @@ base
 base-devel
 bat
 biome
-bluetui
 bluez
 bluez-utils
 bottom

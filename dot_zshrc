@@ -20,3 +20,4 @@ if [ -d "$ZSH_CONF_DIR" ]; then
   unset conf
 fi
 unset ZSH_CONF_DIR
+
